@@ -2,14 +2,25 @@
  * ACQUISITION SYSTEM — Google Sheets booking endpoint
  *
  * Paste this file into the Apps Script project connected to the spreadsheet.
- * Set API_KEY to the same value as Vercel's GOOGLE_SCRIPT_API_KEY.
+ *
+ * One-time setup after pasting this code:
+ * 1. Project Settings (gear icon, left sidebar) > Script Properties >
+ *    "Add script property" > name: API_KEY, value: the same long random
+ *    secret you put in Vercel's GOOGLE_SCRIPT_API_KEY.
+ *    (The key lives in Script Properties, not in this file, because this
+ *    repo is public — never commit the real secret here.)
+ * 2. Deploy > New deployment > type "Web app" > Execute as "Me" >
+ *    Who has access "Anyone" > Deploy. Copy the URL ending in /exec into
+ *    Vercel's GOOGLE_SCRIPT_URL.
+ * 3. If you edit this file again later, Deploy > Manage deployments >
+ *    Edit > "New version" > Deploy, or the live /exec URL keeps running
+ *    the old code.
  */
 
 const CONFIG = {
   SPREADSHEET_ID: "1lyvJGp7OHWcJ7S_KwDliePEfYqYIkkmRQYl4iufa-20",
   SHEET_GID: 0,
-  TIMEZONE: "Africa/Casablanca",
-  API_KEY: "REPLACE_WITH_THE_SAME_LONG_RANDOM_SECRET_AS_VERCEL"
+  TIMEZONE: "Africa/Casablanca"
 };
 
 const HEADERS = [
@@ -38,8 +49,8 @@ function doPost(e) {
 
     const data = JSON.parse(e.postData.contents);
 
-    if (!CONFIG.API_KEY || CONFIG.API_KEY.indexOf("REPLACE_") === 0 ||
-        data.apiKey !== CONFIG.API_KEY) {
+    const apiKey = PropertiesService.getScriptProperties().getProperty("API_KEY");
+    if (!apiKey || data.apiKey !== apiKey) {
       throw new Error("Unauthorized request.");
     }
 
