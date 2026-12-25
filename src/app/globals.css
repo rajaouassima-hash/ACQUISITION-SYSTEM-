@@ -479,3 +479,13 @@ main{padding-top:84px}
  .as-brand,.rd-primary,.rd-options button,.rd-slots button,.rd-benefits article,.rd-wa-float{transition:none!important}
  .rd-wa-float:before{animation:none!important}
 }
+
+
+/* Production polish: focus visibility, honeypot and footer precision */
+.rd-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+.rd-honeypot input{position:absolute!important;left:-10000px!important}
+.bk-header a:focus-visible,.rd-booking a:focus-visible,.rd-booking button:focus-visible,.rd-trust a:focus-visible,.rd-explain a:focus-visible,.rd-direct a:focus-visible,.rd-footer a:focus-visible{outline:3px solid #80aaff;outline-offset:4px;border-radius:5px}
+.rd-wa-float:focus-visible{outline:3px solid #163d80;outline-offset:4px}
+.rd-fields input:focus-visible,.rd-fields select:focus-visible,.rd-fields textarea:focus-visible{outline:none}
+.rd-footer .rd-wrap{align-items:center}
+@media(max-width:680px){.rd-footer .rd-wrap{align-items:start}}
