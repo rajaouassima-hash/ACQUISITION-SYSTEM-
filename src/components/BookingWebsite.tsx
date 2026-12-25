@@ -31,7 +31,8 @@ export function BookingWebsite() {
   const whatsappUrl = `https://wa.me/212665939438?text=${encodeURIComponent("Bonjour, je souhaite échanger avec ACQUISITION SYSTEM au sujet de mon projet B2B.")}`;
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Casablanca", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(const GOOGLE_SCRIPT_URL =
+  "YOUR_DEPLOYED_WEB_APP_URL/exec";) {
     event.preventDefault();
     if (!form.consent) return;
     setStatus("loading");
