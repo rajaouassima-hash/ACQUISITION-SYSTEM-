@@ -3,14 +3,14 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "DIGILAK — Réservez votre diagnostic d’acquisition B2B",
-  description: "Échange stratégique gratuit de 30 minutes pour les entreprises au Maroc. Clarifiez votre positionnement, votre acquisition et vos prochaines actions avec DIGILAK.",
+  title: "ACQUISITION SYSTEM — Diagnostic stratégique B2B",
+  description: "Échange stratégique gratuit de 30 minutes pour les entreprises au Maroc. Clarifiez votre positionnement, votre acquisition et vos prochaines actions avec ACQUISITION SYSTEM.",
   openGraph: {
-    title: "DIGILAK — Construisons votre croissance",
+    title: "ACQUISITION SYSTEM — Construisons votre croissance",
     description: "Réservez votre diagnostic stratégique gratuit de 30 minutes.",
     type: "website",
     locale: "fr_MA",
-    siteName: "DIGILAK"
+    siteName: "ACQUISITION SYSTEM"
   }
 };
 
