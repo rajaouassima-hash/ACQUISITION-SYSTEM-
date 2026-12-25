@@ -28,6 +28,8 @@ export function BookingWebsite() {
   const update = (key: keyof FormState, value: string | boolean) => setForm(current => ({ ...current, [key]: value }));
   const next = () => { setStep(current => Math.min(4, current + 1)); setError(""); };
   const back = () => { setStep(current => Math.max(1, current - 1)); setError(""); };
+  const whatsappUrl = "https://wa.me/212665939438?text=Bonjour%2C%20je%20souhaite%20parler%20de%20mon%20projet%20avec%20DIGILAK";
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,57 +63,58 @@ export function BookingWebsite() {
   }
 
   return <main className="booking-site" id="main">
+    <a className="rd-skip" href="#booking">Aller au formulaire</a>
     <section className="rd-booking" id="booking">
       <div className="rd-wrap">
         <div className="rd-heading">
           <span className="rd-eyebrow"><i /> DIGILAK · CONSEIL & ACQUISITION</span>
-          <h1>Construisons votre <span>prochaine croissance.</span></h1>
-          <p className="rd-subtitle">Réservez votre diagnostic stratégique gratuit.</p>
-          <div className="rd-meta"><span>◷ 30 minutes</span><span>✳ Google Meet ou WhatsApp</span><span>✓ Gratuit, sans engagement</span></div>
+          <h1>Faites comprendre votre valeur. <span>Construisons votre croissance.</span></h1>
+          <p className="rd-subtitle">Réservez un diagnostic stratégique gratuit pour identifier vos prochains leviers d’acquisition.</p>
+          <div className="rd-meta"><span>◷ 30 minutes</span><span>✳ Google Meet</span><span>✓ Gratuit, sans engagement</span></div>
         </div>
 
         <div className="rd-card">
           <aside className="rd-aside">
-            <div className="rd-brand-mark">D<span>.</span></div>
+            <div className="rd-brand-mark">DIGILAK<span>.</span></div>
             <div className="rd-founder"><span className="rd-avatar">D</span><div><b>Équipe DIGILAK</b><small>Stratégie & acquisition B2B</small></div></div>
-            <h2>Diagnostic<br/><em>de croissance</em></h2>
+            <h2>Appel de<br/><em>découverte</em></h2>
             <ul className="rd-details">
               <li><span>◷</span><div><b>30 minutes</b><small>Un échange ciblé et concret</small></div></li>
-              <li><span>◎</span><div><b>En ligne</b><small>Google Meet ou WhatsApp</small></div></li>
-              <li><span>↗</span><div><b>Confirmation directe</b><small>Nous vous recontactons sur WhatsApp</small></div></li>
+              <li><span>◎</span><div><b>Google Meet</b><small>Un rendez-vous à distance</small></div></li>
+              <li><span>↗</span><div><b>Confirmation WhatsApp</b><small>Après vérification du créneau</small></div></li>
             </ul>
             <div className="rd-aside-note">UNE CONVERSATION UTILE.<br/>PAS UN DISCOURS COMMERCIAL.</div>
           </aside>
 
           <div className="rd-main">
             <div className="rd-step-head"><div className="rd-bars"><i className={step >= 1 ? "active" : ""}/><i className={step >= 2 ? "active" : ""}/><i className={step >= 3 ? "active" : ""}/><i className={step >= 4 ? "active" : ""}/></div><span>ÉTAPE {step} SUR 4</span></div>
-            {status === "success" ? <div className="rd-done" role="status"><div className="rd-check">✓</div><p className="rd-step-label">DEMANDE ENREGISTRÉE</p><h3>C’est bien reçu.</h3><p>Votre demande de diagnostic est envoyée. Nous vous contactons pour confirmer le créneau et vous transmettre les informations de l’appel.</p><a className="rd-primary" href="https://wa.me/212665939438?text=Bonjour%2C%20je%20viens%20d'envoyer%20une%20demande%20de%20diagnostic%20DIGILAK" target="_blank" rel="noreferrer">Continuer sur WhatsApp ↗</a></div> :
+            {status === "success" ? <div className="rd-done" role="status"><div className="rd-check">✓</div><p className="rd-step-label">DEMANDE ENREGISTRÉE</p><h3>C’est bien reçu.</h3><p>Votre demande de diagnostic est envoyée. Nous vous contactons sur WhatsApp pour confirmer le créneau et vous transmettre les informations de l’appel.</p><a className="rd-primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp ↗</a></div> :
             <form onSubmit={submit} noValidate>
               <p className="rd-step-label" aria-live="polite">{["Votre entreprise","Vos coordonnées","Votre créneau","Vérification"][step - 1]}</p>
               {step === 1 && <fieldset className="rd-fields"><legend>Parlez-nous de votre activité</legend>
                 <label>Nom de votre entreprise<input required maxLength={120} placeholder="Ex. : Atlas Formation" value={form.company} onChange={e => update("company", e.target.value)}/></label>
-                <label>Votre secteur<select value={form.sector} onChange={e => update("sector", e.target.value)}><option value="">Sélectionnez votre secteur</option>{sectors.map(x => <option key={x}>{x}</option>)}</select></label>
+                <label>Votre secteur<select required value={form.sector} onChange={e => update("sector", e.target.value)}><option value="">Sélectionnez votre secteur</option>{sectors.map(x => <option key={x}>{x}</option>)}</select></label>
                 <label>Votre objectif principal<select value={form.goal} onChange={e => update("goal", e.target.value)}>{goals.map(x => <option key={x}>{x}</option>)}</select></label>
-                <label>Quand souhaitez-vous démarrer ?<div className="rd-options">{["Ce mois-ci","Dans 1 à 3 mois","Je me renseigne"].map(x => <button type="button" key={x} className={form.timeline === x ? "selected" : ""} onClick={() => update("timeline", x)}>{x}</button>)}</div></label>
+                <label>Quand souhaitez-vous démarrer ?<div className="rd-options">{["Ce mois-ci","Dans 1 à 3 mois","Je me renseigne"].map(x => <button type="button" key={x} className={form.timeline === x ? "selected" : ""} aria-pressed={form.timeline === x} onClick={() => update("timeline", x)}>{x}</button>)}</div></label>
                 <button type="button" className="rd-primary rd-full" disabled={!form.company.trim() || !form.sector} onClick={next}>Continuer <span>→</span></button>
               </fieldset>}
               {step === 2 && <fieldset className="rd-fields"><legend>Comment pouvons-nous vous joindre ?</legend>
                 <div className="rd-two"><label>Nom complet<input required autoComplete="name" placeholder="Prénom et nom" value={form.name} onChange={e => update("name", e.target.value)}/></label><label>Ville<input required autoComplete="address-level2" placeholder="Casablanca, Mohammedia..." value={form.city} onChange={e => update("city", e.target.value)}/></label></div>
                 <label>Email professionnel<input required type="email" autoComplete="email" placeholder="vous@entreprise.ma" value={form.email} onChange={e => update("email", e.target.value)}/></label>
                 <label>Numéro WhatsApp<input required type="tel" autoComplete="tel" placeholder="+212 6XX XX XX XX" value={form.phone} onChange={e => update("phone", e.target.value)}/></label>
-                <p className="rd-help">Nous utiliserons ces informations uniquement pour donner suite à votre demande.</p>
-                <div className="rd-nav"><button type="button" className="rd-back" onClick={back}>← Retour</button><button type="button" className="rd-primary" disabled={!form.name.trim() || !form.city.trim() || !form.email.includes("@") || form.phone.trim().length < 8} onClick={next}>Voir les créneaux →</button></div>
+                <p className="rd-help">Vos coordonnées servent uniquement à traiter votre demande et à confirmer le rendez-vous.</p>
+                <div className="rd-nav"><button type="button" className="rd-back" onClick={back}>← Retour</button><button type="button" className="rd-primary" disabled={!form.name.trim() || !form.city.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) || form.phone.replace(/\D/g, "").length < 8} onClick={next}>Voir les créneaux →</button></div>
               </fieldset>}
               {step === 3 && <fieldset className="rd-fields"><legend>Choisissez votre créneau préféré</legend>
-                <label>Date souhaitée<input required type="date" min={new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0,10)} value={form.date} onChange={e => update("date", e.target.value)}/></label>
-                <label>Heure souhaitée <small className="rd-inline-note">Heure du Maroc</small><div className="rd-slots">{times.map(x => <button type="button" key={x} className={form.time === x ? "selected" : ""} onClick={() => update("time", x)}>{x}</button>)}</div></label>
+                <label>Jour souhaité<input required type="date" min={today} value={form.date} onChange={e => update("date", e.target.value)}/></label>
+                <label>Créneaux souhaités <small className="rd-inline-note">Heure du Maroc · à confirmer</small><div className="rd-slots">{times.map(x => <button type="button" key={x} className={form.time === x ? "selected" : ""} aria-pressed={form.time === x} onClick={() => update("time", x)}>{x}</button>)}</div></label>
                 <label>Budget marketing mensuel<select value={form.budget} onChange={e => update("budget", e.target.value)}>{budgets.map(x => <option key={x}>{x}</option>)}</select></label>
-                <p className="rd-help">Il s’agit d’une préférence de rendez-vous. Notre équipe vous contactera pour confirmer la disponibilité.</p>
-                <div className="rd-nav"><button type="button" className="rd-back" onClick={back}>← Retour</button><button type="button" className="rd-primary" disabled={!form.date} onClick={next}>Vérifier ma demande →</button></div>
+                <p className="rd-help">Ce créneau est une préférence, pas une réservation automatique. Notre équipe vous contactera pour confirmer la disponibilité.</p>
+                <div className="rd-nav"><button type="button" className="rd-back" onClick={back}>← Retour</button><button type="button" className="rd-primary" disabled={!form.date || form.date < today} onClick={next}>Vérifier ma demande →</button></div>
               </fieldset>}
               {step === 4 && <fieldset className="rd-fields"><legend>Vérifiez les informations avant l’envoi</legend>
-                <div className="rd-summary"><div><small>ENTREPRISE</small><b>{form.company}</b><span>{form.sector} · {form.city}</span></div><div><small>OBJECTIF</small><b>{form.goal}</b><span>Budget : {form.budget}</span></div><div><small>CONTACT</small><b>{form.name}</b><span>{form.email} · {form.phone}</span></div><div><small>CRÉNEAU SOUHAITÉ</small><b>{form.date} · {form.time}</b><span>Heure du Maroc · à confirmer</span></div></div>
-                <label>Informations complémentaires (facultatif)<textarea rows={3} maxLength={1200} placeholder="Un contexte utile à connaître avant notre échange..." value={form.message} onChange={e => update("message", e.target.value)}/></label>
+                <div className="rd-summary"><div><small>ENTREPRISE</small><b>{form.company}</b><span>{form.sector} · {form.city}</span></div><div><small>OBJECTIF</small><b>{form.goal}</b><span>Départ : {form.timeline} · Budget : {form.budget}</span></div><div><small>CONTACT</small><b>{form.name}</b><span>{form.email} · {form.phone}</span></div><div><small>CRÉNEAU SOUHAITÉ</small><b>{form.date} · {form.time}</b><span>Heure du Maroc · à confirmer</span></div></div>
+                <label>Informations complémentaires (facultatif)<textarea rows={3} maxLength={1200} placeholder="Votre offre, votre cible, votre principal défi..." value={form.message} onChange={e => update("message", e.target.value)}/></label>
                 <label className="rd-consent"><input type="checkbox" checked={form.consent} onChange={e => update("consent", e.target.checked)}/><span>J’accepte que DIGILAK me recontacte au sujet de cette demande.</span></label>
                 {status === "error" && <p className="rd-error" role="alert">{error}</p>}
                 <div className="rd-nav"><button type="button" className="rd-back" onClick={back}>← Modifier</button><button type="submit" className="rd-primary" disabled={!form.consent || status === "loading"}>{status === "loading" ? "Envoi..." : "Envoyer ma demande ↗"}</button></div>
@@ -124,7 +127,11 @@ export function BookingWebsite() {
     </section>
 
     <section className="rd-trust" id="diagnostic"><div className="rd-wrap"><span className="rd-eyebrow">L’OBJECTIF DE L’ÉCHANGE</span><h2>En 30 minutes, faisons le point sur votre <em>acquisition.</em></h2><div className="rd-benefits"><article><b>01</b><h3>Comprendre votre situation</h3><p>Votre offre, votre marché, vos clients et vos objectifs de croissance.</p></article><article><b>02</b><h3>Identifier les blocages</h3><p>Les points qui freinent aujourd’hui votre visibilité, vos prospects ou vos ventes.</p></article><article><b>03</b><h3>Définir les priorités</h3><p>Les leviers à activer pour construire un système d’acquisition cohérent.</p></article></div><a className="rd-secondary" href="#booking">Réserver mon diagnostic <span>↑</span></a></div></section>
-    <section className="rd-direct" id="contact"><div className="rd-wrap"><div><span className="rd-eyebrow">VOUS PRÉFÉREZ ÉCHANGER DIRECTEMENT ?</span><h2>Parlons de votre projet.</h2></div><div><a className="rd-primary" href="https://wa.me/212665939438" target="_blank" rel="noreferrer">Écrire sur WhatsApp ↗</a><a className="rd-phone" href="mailto:digilakagency@gmail.com">digilakagency@gmail.com</a></div></div></section>
-    <footer className="rd-footer"><div className="rd-wrap"><b>DIGILAK<span>.</span></b><p>Construisons votre croissance.</p><small>© {new Date().getFullYear()} DIGILAK · Mohammedia, Maroc</small></div></footer>
+
+    <section className="rd-explain"><div className="rd-wrap rd-explain__grid"><div><span className="rd-eyebrow">DE LA STRATÉGIE AUX RÉSULTATS</span><h2>Un système d’acquisition pensé pour votre <em>croissance.</em></h2><p>La publicité seule ne suffit pas. Nous travaillons sur les éléments qui transforment l’attention en opportunités commerciales.</p><ul><li>Clarifier votre positionnement et votre offre.</li><li>Créer des contenus qui expliquent votre valeur.</li><li>Attirer des prospects qualifiés avec la publicité.</li><li>Convertir les demandes grâce à un parcours structuré.</li></ul><a className="rd-primary" href="#booking">Parler de mon projet ↗</a></div><div className="rd-system-card"><span>ACQUISITION SYSTEM BY DIGILAK</span><strong>Offre <i>→</i> Contenu <i>→</i> Acquisition <i>→</i> Conversion</strong><div className="rd-system-lines"><i/><i/><i/><i/></div><small>Une méthode cohérente. Des actions mesurables.</small></div></div></section>
+
+    <section className="rd-direct" id="contact"><div className="rd-wrap"><div><span className="rd-eyebrow">VOUS PRÉFÉREZ ÉCHANGER DIRECTEMENT ?</span><h2>Parlons de votre projet.</h2></div><div><a className="rd-primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp ↗</a><a className="rd-phone" href="mailto:digilakagency@gmail.com">digilakagency@gmail.com</a></div></div></section>
+    <footer className="rd-footer"><div className="rd-wrap"><b>DIGILAK<span>.</span></b><p>Construisons votre croissance.</p><small>© {new Date().getFullYear()} DIGILAK · Mohammedia, Maroc</small><a href="mailto:digilakagency@gmail.com">Contact & confidentialité</a></div></footer>
+    <a className="rd-wa-float" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Contacter DIGILAK sur WhatsApp">↗</a>
   </main>;
 }
