@@ -17,10 +17,10 @@ export async function POST(request: Request) {
     if (!name || !email || !phone || !need || !consent) {
       return NextResponse.json({ error: "Veuillez compléter les champs obligatoires." }, { status: 400 });
     }
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "Veuillez saisir une adresse email valide." }, { status: 400 });
     }
-    if (phone.replace(/\\D/g, "").length < 8) {
+    if (phone.replace(/\D/g, "").length < 8) {
       return NextResponse.json({ error: "Veuillez saisir un numéro de téléphone valide." }, { status: 400 });
     }
 
@@ -32,13 +32,13 @@ export async function POST(request: Request) {
 
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      headers: { Authorization: \`Bearer \${apiKey}\`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: process.env.RESEND_FROM || "DIGILAK <onboarding@resend.dev>",
         to: [to],
         reply_to: email,
-        subject: `Nouvelle demande de diagnostic DIGILAK — ${name}`,
-        text: `Nom: ${name}\\nEmail: ${email}\\nTéléphone: ${phone}\\nObjectif: ${need}\\nBudget: ${budget || "Non précisé"}\\n\\n${message}`
+        subject: \`Nouvelle demande de diagnostic DIGILAK — \${name}\`,
+        text: \`Nom: \${name}\nEmail: \${email}\nTéléphone: \${phone}\nObjectif: \${need}\nBudget: \${budget || "Non précisé"}\n\n\${message}\`
       })
     });
 
