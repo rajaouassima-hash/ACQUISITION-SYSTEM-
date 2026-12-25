@@ -117,3 +117,80 @@
 .bk-header__cta{justify-self:end;display:inline-flex;gap:18px;align-items:center;background:#ff6b35;color:#101112;padding:14px 17px;font:700 9px Syne,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .bk-header__cta span{font-size:16px}
 @media(max-width:680px){.bk-header{height:72px}.bk-header__inner{width:calc(100% - 32px);grid-template-columns:1fr auto;gap:10px}.bk-header__inner>a:first-child{width:116px}.bk-header nav{display:none}.bk-header__cta{font-size:8px;padding:12px 11px;gap:9px}main{padding-top:72px}}
+
+
+/* DrLeads-inspired appointment experience, independently designed for DIGILAK */
+.booking-site{--rd-accent:#ff7547;--rd-ink:#101719;--rd-muted:#6b777b;background:#f4f6f5;color:#101719;font-family:"DM Sans",sans-serif}
+.rd-wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}
+.rd-booking{padding:72px 0 46px;background:radial-gradient(ellipse at 85% 0%,#18383b 0%,#101719 48%,#0d1214 100%);color:#f7f9f8;min-height:800px}
+.rd-heading{text-align:center;max-width:760px;margin:0 auto 34px}
+.rd-eyebrow{font:700 10px Syne,sans-serif;letter-spacing:.2em;color:#ff946e;display:inline-flex;align-items:center;gap:9px}
+.rd-eyebrow i{width:7px;height:7px;border-radius:50%;background:#ff7547;box-shadow:0 0 15px #ff7547}
+.rd-heading h1{font:600 clamp(38px,5vw,62px)/1.06 Syne,sans-serif;letter-spacing:-.065em;margin:18px 0 12px}
+.rd-heading h1 span{background:linear-gradient(100deg,#ff986e,#f6c5a9);background-clip:text;color:transparent}
+.rd-subtitle{color:#b8c2c2;font-size:15px;margin:0}
+.rd-meta{display:flex;justify-content:center;gap:23px;flex-wrap:wrap;margin-top:20px;color:#c6d0ce;font-size:11px}
+.rd-card{display:grid;grid-template-columns: .78fr 1.22fr;max-width:980px;margin:0 auto;background:#fff;color:#172124;border-radius:12px;overflow:hidden;box-shadow:0 28px 100px #0005;border:1px solid #ffffff18}
+.rd-aside{padding:38px 34px;background:linear-gradient(155deg,#1b3437,#10191c 76%);color:#fff;display:flex;flex-direction:column;min-height:570px}
+.rd-brand-mark{font:700 40px Syne,sans-serif;letter-spacing:-.1em;color:#fff}.rd-brand-mark span,.rd-footer b span{color:#ff7547}
+.rd-founder{display:flex;align-items:center;gap:12px;margin:32px 0 36px}
+.rd-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ff7547;color:#11191a;font:700 19px Syne,sans-serif}
+.rd-founder b,.rd-founder small{display:block}.rd-founder b{font-size:12px}.rd-founder small{font-size:10px;color:#9eaeae;margin-top:4px}
+.rd-aside h2{font:600 35px/1.1 Syne,sans-serif;letter-spacing:-.06em;margin:0 0 28px}.rd-aside h2 em{font-family:"Bodoni Moda",serif;color:#ff936b;font-weight:400}
+.rd-details{list-style:none;padding:0;margin:0;display:grid;gap:21px}
+.rd-details li{display:flex;gap:13px;align-items:center}.rd-details li>span{width:30px;height:30px;border:1px solid #ffffff30;border-radius:50%;display:grid;place-items:center;color:#ff946e;font-size:15px}
+.rd-details b,.rd-details small{display:block}.rd-details b{font-size:11px}.rd-details small{font-size:10px;color:#a6b4b4;margin-top:4px}
+.rd-aside-note{margin-top:auto;border-top:1px solid #ffffff24;padding-top:20px;color:#9caaaa;font:700 9px/1.8 Syne,sans-serif;letter-spacing:.14em}
+.rd-main{padding:34px 42px 38px;min-width:0}
+.rd-step-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.rd-bars{display:flex;gap:6px;flex:1;max-width:260px}.rd-bars i{height:4px;flex:1;border-radius:5px;background:#e6eae8}.rd-bars i.active{background:#ff7547}
+.rd-step-head>span,.rd-step-label{font:700 9px Syne,sans-serif;letter-spacing:.14em;color:#d15e37}
+.rd-step-label{font-size:10px;margin:0 0 16px;text-transform:uppercase}
+.rd-fields{border:0;padding:0;margin:0;min-width:0;display:grid;gap:17px}
+.rd-fields legend{font:600 23px Syne,sans-serif;letter-spacing:-.045em;margin:0 0 6px;padding:0;color:#172124}
+.rd-fields label{display:grid;gap:7px;font:600 11px Syne,sans-serif;color:#354347}
+.rd-fields input:not([type=checkbox]),.rd-fields select,.rd-fields textarea{width:100%;min-height:47px;border:1px solid #dce3e0;border-radius:6px;background:#fbfcfb;padding:11px 13px;color:#172124;font:400 13px "DM Sans",sans-serif;outline:none}
+.rd-fields input:focus,.rd-fields select:focus,.rd-fields textarea:focus{border-color:#e77a52;box-shadow:0 0 0 3px #ff75471c}
+.rd-fields textarea{resize:vertical}
+.rd-two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.rd-options,.rd-slots{display:flex;gap:8px;flex-wrap:wrap}
+.rd-options button,.rd-slots button{border:1px solid #dce3e0;background:#fff;border-radius:6px;padding:11px 13px;color:#405055;font-size:11px;cursor:pointer;transition:.18s}
+.rd-options button.selected,.rd-slots button.selected{border-color:#ff7547;background:#fff3ee;color:#a64422;box-shadow:inset 0 0 0 1px #ff7547}
+.rd-primary{min-height:48px;padding:0 18px;border:1px solid #ff7547;border-radius:6px;background:#ff7547;color:#171b1b;display:inline-flex;justify-content:center;align-items:center;gap:18px;font:700 10px Syne,sans-serif;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:.2s}
+.rd-primary:hover{background:#ff936c;border-color:#ff936c;transform:translateY(-1px)}
+.rd-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.rd-full{width:100%;margin-top:5px}
+.rd-nav{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:8px}
+.rd-back{border:0;background:transparent;color:#687477;font:700 10px Syne,sans-serif;text-transform:uppercase;cursor:pointer}
+.rd-help{font-size:10px;line-height:1.6;color:#788487;margin:-5px 0 0}
+.rd-inline-note{font:400 10px "DM Sans",sans-serif;color:#899496;margin-left:5px}
+.rd-summary{background:#f4f7f5;border:1px solid #e4eae7;border-radius:7px;padding:15px;display:grid;gap:13px}
+.rd-summary>div{display:grid;gap:4px}.rd-summary small{font:700 8px Syne,sans-serif;letter-spacing:.14em;color:#d15e37}.rd-summary b{font-size:12px}.rd-summary span{font-size:10px;color:#748084;overflow-wrap:anywhere}
+.rd-consent{display:flex!important;grid-template-columns:16px 1fr!important;align-items:start;font:400 10px/1.5 "DM Sans",sans-serif!important;color:#687477!important}
+.rd-consent input{margin:2px 0 0;accent-color:#ff7547}
+.rd-error{color:#b42318;font-size:11px;margin:0}
+.rd-done{text-align:center;padding:60px 10px}
+.rd-check{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;background:#e2f3e9;color:#187343;font-size:25px}
+.rd-done h3{font:600 29px Syne,sans-serif;margin:10px 0}
+.rd-done>p:not(.rd-step-label){max-width:390px;margin:0 auto 25px;color:#687477;font-size:13px;line-height:1.7}
+.rd-footnote{text-align:center;color:#aab6b4;font-size:10px;margin:18px auto 0}
+.rd-trust{padding:90px 0;background:#f4f6f5}
+.rd-trust h2{max-width:700px;font:600 clamp(32px,4vw,48px)/1.1 Syne,sans-serif;letter-spacing:-.06em;margin:18px 0 38px}
+.rd-trust h2 em{font-family:"Bodoni Moda",serif;color:#d65f39;font-weight:400}
+.rd-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rd-benefits article{padding:25px;background:#fff;border:1px solid #e5eae7;border-radius:7px}
+.rd-benefits article>b{color:#d65f39;font:700 10px Syne,sans-serif}
+.rd-benefits h3{font:600 18px Syne,sans-serif;margin:23px 0 9px}
+.rd-benefits p{color:#6e7b7d;font-size:12px;line-height:1.7;margin:0}
+.rd-secondary{display:inline-flex;gap:25px;align-items:center;margin-top:28px;color:#172124;font:700 10px Syne,sans-serif;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #d65f39;padding-bottom:9px}
+.rd-direct{padding:35px 0;background:#ff7547;color:#151a1a}
+.rd-direct .rd-wrap{display:flex;justify-content:space-between;align-items:center;gap:25px}
+.rd-direct .rd-eyebrow{color:#462719}.rd-direct h2{font:600 27px Syne,sans-serif;margin:8px 0 0}
+.rd-direct .rd-wrap>div:last-child{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.rd-direct .rd-primary{background:#12191b;border-color:#12191b;color:#fff}
+.rd-phone{font-size:11px;font-weight:600}
+.rd-footer{padding:27px 0;background:#101719;color:#fff}
+.rd-footer .rd-wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px}
+.rd-footer b{font:700 22px Syne,sans-serif;letter-spacing:.1em}.rd-footer p{color:#a6b2b1;font-size:11px}.rd-footer small{color:#84918f;font-size:9px}
+@media(max-width:760px){.rd-wrap{width:calc(100% - 30px)}.rd-booking{padding:55px 0 35px}.rd-heading h1{font-size:42px}.rd-meta{gap:10px 16px;font-size:10px}.rd-card{grid-template-columns:1fr}.rd-aside{min-height:0;padding:24px}.rd-brand-mark{font-size:30px}.rd-founder{margin:18px 0 20px}.rd-aside h2{font-size:28px;margin-bottom:20px}.rd-details{grid-template-columns:1fr 1fr;gap:12px}.rd-details li{align-items:flex-start}.rd-details li>span{flex:none}.rd-details small{line-height:1.4}.rd-aside-note{margin-top:20px;padding-top:13px}.rd-main{padding:27px 22px 28px}.rd-fields legend{font-size:21px}.rd-two{grid-template-columns:1fr}.rd-options button,.rd-slots button{flex:1 1 30%}.rd-benefits{grid-template-columns:1fr}.rd-trust{padding:65px 0}.rd-direct .rd-wrap{align-items:flex-start;flex-direction:column}.rd-footer .rd-wrap{grid-template-columns:1fr;gap:7px}.rd-footer p{margin:0}.rd-footer small{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.booking-site *{scroll-behavior:auto!important;transition:none!important}}
