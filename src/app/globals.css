@@ -239,3 +239,8 @@
 .rd-footer b span{color:#8ab4ff}
 .bk-header__cta{background:#3978f6;color:#fff}
 @media(max-width:760px){.rd-avatar{color:#101a2b}}
+
+/* Fit the longer ACQUISITION SYSTEM wordmark in the navigation and booking card */
+.bk-header__inner>a:first-child{width:auto;font-size:14px;letter-spacing:.045em;white-space:nowrap}
+.rd-brand-mark{font-size:25px;letter-spacing:-.055em;overflow-wrap:normal;white-space:nowrap}
+@media(max-width:680px){.bk-header__inner>a:first-child{font-size:12px}.rd-brand-mark{font-size:23px}}
