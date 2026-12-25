@@ -91,7 +91,6 @@ async function submit(event: FormEvent<HTMLFormElement>) {
   }
 }
 
-  }
 
   return <main className="booking-site" id="main">
     <a className="rd-skip" href="#booking">Aller au formulaire</a>
