@@ -489,3 +489,7 @@ main{padding-top:84px}
 .rd-fields input:focus-visible,.rd-fields select:focus-visible,.rd-fields textarea:focus-visible{outline:none}
 .rd-footer .rd-wrap{align-items:center}
 @media(max-width:680px){.rd-footer .rd-wrap{align-items:start}}
+
+/* Keep the WhatsApp pill sized to its content on every breakpoint */
+.rd-wa-float{width:auto;height:auto;min-width:156px;justify-content:center;place-items:initial}
+@media(max-width:680px){.rd-wa-float{width:auto;height:auto;min-width:0}}
