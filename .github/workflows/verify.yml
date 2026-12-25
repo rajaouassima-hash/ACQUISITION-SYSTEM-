@@ -1,4 +1,4 @@
-name: Verify DIGILAK website
+name: Verify ACQUISITION SYSTEM website
 
 on:
   push:
