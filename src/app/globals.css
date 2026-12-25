@@ -244,3 +244,39 @@
 .bk-header__inner>a:first-child{width:auto;font-size:14px;letter-spacing:.045em;white-space:nowrap}
 .rd-brand-mark{font-size:25px;letter-spacing:-.055em;overflow-wrap:normal;white-space:nowrap}
 @media(max-width:680px){.bk-header__inner>a:first-child{font-size:12px}.rd-brand-mark{font-size:23px}}
+
+
+/* ACQUISITION SYSTEM — brand identity and WhatsApp interaction polish */
+.as-wordmark{display:inline-flex!important;align-items:center;gap:10px;width:auto!important;color:#fff;white-space:nowrap}
+.as-brand{width:35px;height:35px;display:grid;place-items:center;flex:none;border:1px solid #ffffff35;border-radius:9px;background:linear-gradient(145deg,#ffffff12,#ffffff04);color:#fff}
+.as-brand svg{width:26px;height:26px}
+.as-wordmark>span:last-child{display:grid;gap:1px;line-height:1}
+.as-wordmark b{font:700 12px/1 Syne,sans-serif;letter-spacing:.13em}
+.as-wordmark small{font:600 9px/1.3 Syne,sans-serif;letter-spacing:.32em;color:#b7c8e8}
+.as-wordmark small span{color:#6d9cff}
+.bk-header{background:rgba(10,18,32,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:#ffffff16}
+.bk-header nav a:hover{color:#8db4ff}
+.bk-header__cta{border-radius:7px;box-shadow:0 7px 22px #3978f633;transition:transform .2s,box-shadow .2s,background .2s}
+.bk-header__cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px #3978f655;background:#568cff}
+.rd-brand-lockup{display:flex;align-items:center;gap:11px;color:#fff}
+.rd-brand-symbol{width:44px;height:44px;border:1px solid #ffffff35;border-radius:11px;background:#ffffff0a;display:grid;place-items:center;flex:none}
+.rd-brand-symbol svg{width:32px;height:32px}
+.rd-brand-lockup>span:last-child{display:grid;gap:4px;line-height:1}
+.rd-brand-lockup b{font:700 14px/1 Syne,sans-serif;letter-spacing:.12em}
+.rd-brand-lockup small{font:600 10px/1 Syne,sans-serif;letter-spacing:.34em;color:#b7c8e8}
+.rd-brand-lockup small span{color:#6d9cff}
+.rd-aside{background:radial-gradient(circle at 15% 0%,#203e70 0%,transparent 38%),linear-gradient(155deg,#152847,#101a2b 78%)}
+.rd-avatar{background:linear-gradient(135deg,#8db4ff,#3978f6);color:#0c1930;box-shadow:0 7px 20px #3978f633}
+.rd-primary{border-radius:7px;box-shadow:0 8px 20px #3978f629;transition:transform .2s,box-shadow .2s,background .2s}
+.rd-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px #3978f644}
+.rd-fields input,.rd-fields select,.rd-fields textarea{border-radius:7px;transition:border-color .18s,box-shadow .18s}
+.rd-options button,.rd-slots button{border-radius:7px;transition:border-color .18s,background .18s,transform .18s}
+.rd-options button:hover,.rd-slots button:hover{transform:translateY(-1px);border-color:#3978f6}
+.rd-wa-float{position:fixed;z-index:100;right:24px;bottom:24px;min-height:58px;padding:8px 17px 8px 10px;display:flex;align-items:center;gap:10px;border-radius:999px;background:#20b96b;color:#fff;box-shadow:0 12px 34px #062b1b55;border:1px solid #ffffff55;transition:transform .2s,box-shadow .2s,background .2s}
+.rd-wa-float:hover{transform:translateY(-4px);background:#17a85e;box-shadow:0 16px 38px #062b1b77}
+.rd-wa-float svg{width:38px;height:38px;flex:none}
+.rd-wa-float span{font:700 12px Syne,sans-serif;letter-spacing:.03em}
+.rd-wa-float i{font:500 9px "DM Sans",sans-serif;font-style:normal;color:#e4fff0;margin-left:-5px}
+.rd-phone{display:block;margin-top:12px;color:#eaf1ff;font-size:12px;text-decoration:underline;text-decoration-color:#ffffff55;text-underline-offset:4px}
+.rd-direct .rd-primary{border-radius:7px}
+@media(max-width:680px){.as-brand{width:31px;height:31px}.as-brand svg{width:23px;height:23px}.as-wordmark b{font-size:10px}.as-wordmark small{font-size:8px}.bk-header__inner>a:first-child{width:auto;font-size:inherit}.bk-header__cta{font-size:8px;padding:12px 10px}.rd-brand-symbol{width:40px;height:40px}.rd-brand-lockup b{font-size:12px}.rd-wa-float{right:14px;bottom:14px;min-height:52px;padding-right:14px}.rd-wa-float svg{width:34px;height:34px}}
