@@ -217,3 +217,25 @@
 .rd-wa-float{position:fixed;right:24px;bottom:24px;z-index:80;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;font:700 22px Syne,sans-serif;box-shadow:0 8px 30px #0003;border:3px solid #ffffff}
 .rd-footer .rd-wrap>a{color:#a6b2b1;font-size:10px;text-align:right}
 @media(max-width:760px){.rd-explain{padding:68px 0}.rd-explain__grid{grid-template-columns:1fr;gap:35px}.rd-system-card{min-height:240px;padding:25px}.rd-footer .rd-wrap>a{text-align:left}.rd-wa-float{right:16px;bottom:16px;width:49px;height:49px}}
+
+
+/* ACQUISITION SYSTEM — blue, white and deep-navy identity */
+.booking-site{--rd-accent:#3978f6;--rd-ink:#101a2b}
+.rd-booking{background:radial-gradient(ellipse at 85% 0%,#1c3764 0%,#101a2b 48%,#0b1220 100%)}
+.rd-eyebrow{color:#9bbcff}.rd-eyebrow i{background:#5b91ff;box-shadow:0 0 15px #5b91ff}
+.rd-heading h1 span{background:linear-gradient(100deg,#8ab4ff,#d4e3ff);background-clip:text;color:transparent}
+.rd-avatar{background:#5b91ff;color:#101a2b}
+.rd-aside h2 em{color:#9bbcff}
+.rd-details li>span{color:#9bbcff}
+.rd-step-label{color:#326bd6}.rd-bars i.active{background:#3978f6}
+.rd-options button.selected,.rd-slots button.selected{border-color:#3978f6;background:#edf4ff;color:#204eaa;box-shadow:inset 0 0 0 1px #3978f6}
+.rd-primary{background:#3978f6;border-color:#3978f6;color:#fff}.rd-primary:hover{background:#6395fa;border-color:#6395fa}
+.rd-fields input:focus,.rd-fields select:focus,.rd-fields textarea:focus{border-color:#3978f6;box-shadow:0 0 0 3px #3978f61c}
+.rd-secondary{border-color:#3978f6}.rd-benefits article>b{color:#326bd6}
+.rd-explain h2 em{color:#326bd6}.rd-explain li:before{color:#326bd6}
+.rd-system-card{background:linear-gradient(145deg,#1b3154,#101a2b)}.rd-system-card>span{color:#9bbcff}.rd-system-card strong i{color:#9bbcff}
+.rd-system-lines i{background:linear-gradient(0deg,#3978f6,#a8c7ff)}
+.rd-direct{background:#3978f6;color:#fff}.rd-direct .rd-eyebrow{color:#e4edff}.rd-direct .rd-primary{background:#101a2b;border-color:#101a2b;color:#fff}
+.rd-footer b span{color:#8ab4ff}
+.bk-header__cta{background:#3978f6;color:#fff}
+@media(max-width:760px){.rd-avatar{color:#101a2b}}
