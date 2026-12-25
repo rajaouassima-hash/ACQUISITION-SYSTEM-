@@ -3,11 +3,11 @@ import { NextResponse } from "next/server";
 const clean = (value: unknown, maxLength = 1500) =>
   typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 
-const validEmail = (value: string) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);
+const validEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const allowedTimes = new Set(["09:00", "10:00", "11:00", "14:00", "15:00", "16:00"]);
 
 function isIsoDate(value: string) {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value + "T00:00:00.000Z");
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
   if (!validEmail(email)) {
     return NextResponse.json({ error: "Veuillez saisir une adresse email valide." }, { status: 400 });
   }
-  const phoneDigits = phone.replace(/\\D/g, "");
+  const phoneDigits = phone.replace(/\D/g, "");
   if (phoneDigits.length < 8 || phoneDigits.length > 15) {
     return NextResponse.json({ error: "Veuillez saisir un numéro de téléphone valide." }, { status: 400 });
   }
