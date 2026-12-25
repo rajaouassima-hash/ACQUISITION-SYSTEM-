@@ -32,13 +32,14 @@ export async function POST(request: Request) {
 
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: \`Bearer \${apiKey}\`, "Content-Type": "application/json" },
+      headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: process.env.RESEND_FROM || "DIGILAK <onboarding@resend.dev>",
         to: [to],
         reply_to: email,
-        subject: \`Nouvelle demande de diagnostic DIGILAK — \${name}\`,
-        text: \`Nom: \${name}\nEmail: \${email}\nTéléphone: \${phone}\nObjectif: \${need}\nBudget: \${budget || "Non précisé"}\n\n\${message}\`
+        subject: "Nouvelle demande de diagnostic DIGILAK — " + name,
+        text: "Nom: " + name + "\nEmail: " + email + "\nTéléphone: " + phone +
+          "\nObjectif: " + need + "\nBudget: " + (budget || "Non précisé") + "\n\n" + message
       })
     });
 
