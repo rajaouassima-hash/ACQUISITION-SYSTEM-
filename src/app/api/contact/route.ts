@@ -61,7 +61,8 @@ export async function POST(request: Request) {
   if (phone.replace(/\D/g, "").length < 8 || phone.replace(/\D/g, "").length > 15) {
     return NextResponse.json({ error: "Veuillez saisir un numéro de téléphone valide." }, { status: 400 });
   }
-  if (!isIsoDate(appointmentDate) || !allowedTimes.has(appointmentTime)) {
+  const moroccoToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Casablanca", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  if (!isIsoDate(appointmentDate) || appointmentDate < moroccoToday || !allowedTimes.has(appointmentTime)) {
     return NextResponse.json({ error: "Veuillez choisir une date et un créneau valides." }, { status: 400 });
   }
 
