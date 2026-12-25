@@ -194,3 +194,26 @@
 .rd-footer b{font:700 22px Syne,sans-serif;letter-spacing:.1em}.rd-footer p{color:#a6b2b1;font-size:11px}.rd-footer small{color:#84918f;font-size:9px}
 @media(max-width:760px){.rd-wrap{width:calc(100% - 30px)}.rd-booking{padding:55px 0 35px}.rd-heading h1{font-size:42px}.rd-meta{gap:10px 16px;font-size:10px}.rd-card{grid-template-columns:1fr}.rd-aside{min-height:0;padding:24px}.rd-brand-mark{font-size:30px}.rd-founder{margin:18px 0 20px}.rd-aside h2{font-size:28px;margin-bottom:20px}.rd-details{grid-template-columns:1fr 1fr;gap:12px}.rd-details li{align-items:flex-start}.rd-details li>span{flex:none}.rd-details small{line-height:1.4}.rd-aside-note{margin-top:20px;padding-top:13px}.rd-main{padding:27px 22px 28px}.rd-fields legend{font-size:21px}.rd-two{grid-template-columns:1fr}.rd-options button,.rd-slots button{flex:1 1 30%}.rd-benefits{grid-template-columns:1fr}.rd-trust{padding:65px 0}.rd-direct .rd-wrap{align-items:flex-start;flex-direction:column}.rd-footer .rd-wrap{grid-template-columns:1fr;gap:7px}.rd-footer p{margin:0}.rd-footer small{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.booking-site *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Additional sections adapted from the supplied appointment-page source */
+.rd-skip{position:absolute;left:-9999px;top:8px;z-index:200;background:#fff;color:#111;padding:12px 16px}
+.rd-skip:focus{left:12px}
+.rd-explain{padding:100px 0;background:#fff;color:#172124}
+.rd-explain__grid{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:75px}
+.rd-explain h2{font:600 clamp(34px,4.5vw,54px)/1.08 Syne,sans-serif;letter-spacing:-.06em;margin:18px 0}
+.rd-explain h2 em{font-family:"Bodoni Moda",serif;color:#d65f39;font-weight:400}
+.rd-explain__grid>div:first-child>p{max-width:510px;color:#6e7b7d;font-size:14px;line-height:1.8}
+.rd-explain ul{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:12px;color:#435154;font-size:13px}
+.rd-explain li:before{content:"✓";color:#d65f39;font-weight:700;margin-right:12px}
+.rd-system-card{min-height:300px;padding:34px;background:linear-gradient(145deg,#1b3437,#101719);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:30px;box-shadow:0 24px 70px #12222220}
+.rd-system-card>span{font:700 9px Syne,sans-serif;letter-spacing:.2em;color:#ff946e}
+.rd-system-card strong{font:600 clamp(21px,2.5vw,29px)/1.6 Syne,sans-serif;letter-spacing:-.04em}
+.rd-system-card strong i{color:#ff946e;font-style:normal}
+.rd-system-lines{display:flex;gap:7px;align-items:end;height:48px}
+.rd-system-lines i{display:block;flex:1;background:linear-gradient(0deg,#ff7547,#ffb18f);height:var(--bar,45%);opacity:.9}
+.rd-system-lines i:nth-child(2){height:68%}.rd-system-lines i:nth-child(3){height:82%}.rd-system-lines i:nth-child(4){height:100%}
+.rd-system-card small{font-size:11px;color:#aab9b7}
+.rd-wa-float{position:fixed;right:24px;bottom:24px;z-index:80;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;font:700 22px Syne,sans-serif;box-shadow:0 8px 30px #0003;border:3px solid #ffffff}
+.rd-footer .rd-wrap>a{color:#a6b2b1;font-size:10px;text-align:right}
+@media(max-width:760px){.rd-explain{padding:68px 0}.rd-explain__grid{grid-template-columns:1fr;gap:35px}.rd-system-card{min-height:240px;padding:25px}.rd-footer .rd-wrap>a{text-align:left}.rd-wa-float{right:16px;bottom:16px;width:49px;height:49px}}
