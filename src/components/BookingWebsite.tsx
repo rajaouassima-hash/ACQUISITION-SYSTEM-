@@ -31,25 +31,66 @@ export function BookingWebsite() {
   const whatsappUrl = `https://wa.me/212665939438?text=${encodeURIComponent("Bonjour, je souhaite échanger avec ACQUISITION SYSTEM au sujet de mon projet B2B.")}`;
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Casablanca", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
-  async function submit(const GOOGLE_SCRIPT_URL =
-  "YOUR_DEPLOYED_WEB_APP_URL/exec";) {
-    event.preventDefault();
-    if (!form.consent) return;
-    setStatus("loading");
-    setError("");
-    const message = form.message.trim() || "Aucun contexte complémentaire fourni.";
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: form.name, email: form.email, phone: form.phone, company: form.company, sector: form.sector, city: form.city, timeline: form.timeline, appointmentDate: form.date, appointmentTime: form.time, need: form.goal, budget: form.budget, message, website: form.website, consent: form.consent, requestType: "diagnostic" })
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Votre demande n'a pas pu être envoyée.");
-      setStatus("success");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Une erreur est survenue. Réessayez.");
-      setStatus("error");
+
+async function submit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+
+  if (!form.consent || status === "loading") return;
+
+  setStatus("loading");
+  setError("");
+
+  const message =
+    form.message.trim() ||
+    "Aucun contexte complémentaire fourni.";
+
+  try {
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        company: form.company,
+        sector: form.sector,
+        city: form.city,
+        timeline: form.timeline,
+        appointmentDate: form.date,
+        appointmentTime: form.time,
+        timezone: "Africa/Casablanca",
+        need: form.goal,
+        budget: form.budget,
+        message,
+        website: form.website,
+        consent: form.consent,
+        requestType: "diagnostic"
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.error || "Votre demande n'a pas pu être envoyée."
+      );
     }
+
+    setStatus("success");
+
+  } catch (err) {
+    setError(
+      err instanceof Error
+        ? err.message
+        : "Une erreur est survenue. Réessayez."
+    );
+
+    setStatus("error");
+  }
+}
+
   }
 
   return <main className="booking-site" id="main">
