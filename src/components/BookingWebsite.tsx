@@ -73,7 +73,7 @@ export function BookingWebsite() {
         <div className="rd-card">
           <aside className="rd-aside">
             <div className="rd-brand-mark">D<span>.</span></div>
-            <div className="rd-founder"><span className="rd-avatar">S</span><div><b>Salah Habchi</b><small>Fondateur · DIGILAK</small></div></div>
+            <div className="rd-founder"><span className="rd-avatar">D</span><div><b>Équipe DIGILAK</b><small>Stratégie & acquisition B2B</small></div></div>
             <h2>Diagnostic<br/><em>de croissance</em></h2>
             <ul className="rd-details">
               <li><span>◷</span><div><b>30 minutes</b><small>Un échange ciblé et concret</small></div></li>
@@ -103,7 +103,7 @@ export function BookingWebsite() {
                 <div className="rd-nav"><button type="button" className="rd-back" onClick={back}>← Retour</button><button type="button" className="rd-primary" disabled={!form.name.trim() || !form.city.trim() || !form.email.includes("@") || form.phone.trim().length < 8} onClick={next}>Voir les créneaux →</button></div>
               </fieldset>}
               {step === 3 && <fieldset className="rd-fields"><legend>Choisissez votre créneau préféré</legend>
-                <label>Date souhaitée<input required type="date" min={new Date().toISOString().slice(0,10)} value={form.date} onChange={e => update("date", e.target.value)}/></label>
+                <label>Date souhaitée<input required type="date" min={new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0,10)} value={form.date} onChange={e => update("date", e.target.value)}/></label>
                 <label>Heure souhaitée <small className="rd-inline-note">Heure du Maroc</small><div className="rd-slots">{times.map(x => <button type="button" key={x} className={form.time === x ? "selected" : ""} onClick={() => update("time", x)}>{x}</button>)}</div></label>
                 <label>Budget marketing mensuel<select value={form.budget} onChange={e => update("budget", e.target.value)}>{budgets.map(x => <option key={x}>{x}</option>)}</select></label>
                 <p className="rd-help">Il s’agit d’une préférence de rendez-vous. Notre équipe vous contactera pour confirmer la disponibilité.</p>
@@ -123,8 +123,8 @@ export function BookingWebsite() {
       </div>
     </section>
 
-    <section className="rd-trust"><div className="rd-wrap"><span className="rd-eyebrow">L’OBJECTIF DE L’ÉCHANGE</span><h2>En 30 minutes, faisons le point sur votre <em>acquisition.</em></h2><div className="rd-benefits"><article><b>01</b><h3>Comprendre votre situation</h3><p>Votre offre, votre marché, vos clients et vos objectifs de croissance.</p></article><article><b>02</b><h3>Identifier les blocages</h3><p>Les points qui freinent aujourd’hui votre visibilité, vos prospects ou vos ventes.</p></article><article><b>03</b><h3>Définir les priorités</h3><p>Les leviers à activer pour construire un système d’acquisition cohérent.</p></article></div><a className="rd-secondary" href="#booking">Réserver mon diagnostic <span>↑</span></a></div></section>
-    <section className="rd-direct"><div className="rd-wrap"><div><span className="rd-eyebrow">VOUS PRÉFÉREZ ÉCHANGER DIRECTEMENT ?</span><h2>Parlons de votre projet.</h2></div><div><a className="rd-primary" href="https://wa.me/212665939438" target="_blank" rel="noreferrer">Écrire sur WhatsApp ↗</a><a className="rd-phone" href="mailto:digilakagency@gmail.com">digilakagency@gmail.com</a></div></div></section>
+    <section className="rd-trust" id="diagnostic"><div className="rd-wrap"><span className="rd-eyebrow">L’OBJECTIF DE L’ÉCHANGE</span><h2>En 30 minutes, faisons le point sur votre <em>acquisition.</em></h2><div className="rd-benefits"><article><b>01</b><h3>Comprendre votre situation</h3><p>Votre offre, votre marché, vos clients et vos objectifs de croissance.</p></article><article><b>02</b><h3>Identifier les blocages</h3><p>Les points qui freinent aujourd’hui votre visibilité, vos prospects ou vos ventes.</p></article><article><b>03</b><h3>Définir les priorités</h3><p>Les leviers à activer pour construire un système d’acquisition cohérent.</p></article></div><a className="rd-secondary" href="#booking">Réserver mon diagnostic <span>↑</span></a></div></section>
+    <section className="rd-direct" id="contact"><div className="rd-wrap"><div><span className="rd-eyebrow">VOUS PRÉFÉREZ ÉCHANGER DIRECTEMENT ?</span><h2>Parlons de votre projet.</h2></div><div><a className="rd-primary" href="https://wa.me/212665939438" target="_blank" rel="noreferrer">Écrire sur WhatsApp ↗</a><a className="rd-phone" href="mailto:digilakagency@gmail.com">digilakagency@gmail.com</a></div></div></section>
     <footer className="rd-footer"><div className="rd-wrap"><b>DIGILAK<span>.</span></b><p>Construisons votre croissance.</p><small>© {new Date().getFullYear()} DIGILAK · Mohammedia, Maroc</small></div></footer>
   </main>;
 }
