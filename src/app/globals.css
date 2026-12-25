@@ -27,7 +27,7 @@
 .bk-card-label,.bk-visual-card small{font:700 9px Syne,sans-serif;letter-spacing:.18em;color:#a5a9ab}
 .bk-visual-mark{font:700 130px/.95 Syne,sans-serif;letter-spacing:-.13em;margin:25px 0 12px}.bk-visual-mark span{color:var(--bk-orange)}
 .bk-visual-card strong{font:600 12px Syne,sans-serif;letter-spacing:.02em}
-.bk-visual-bars{height:55px;display:flex;align-items:end;gap:7px;margin:20px 0 14px}
+.bk-visual-bars{height:55px;display:flex;align-items:flex-end;gap:7px;margin:20px 0 14px}
 .bk-visual-bars i{display:block;flex:1;background:linear-gradient(0deg,#ff6b35,#ffb18f);height:var(--h,40%);opacity:.9}
 .bk-visual-bars i:nth-child(2){height:56%}.bk-visual-bars i:nth-child(3){height:43%}.bk-visual-bars i:nth-child(4){height:70%}.bk-visual-bars i:nth-child(5){height:62%}.bk-visual-bars i:nth-child(6){height:82%}.bk-visual-bars i:nth-child(7){height:74%}.bk-visual-bars i:nth-child(8){height:100%}
 .bk-float{position:absolute;z-index:2;background:#f5f4f0;color:#151515;padding:14px 18px;box-shadow:0 12px 35px #0004;font:700 10px Syne,sans-serif;letter-spacing:.04em}
@@ -50,7 +50,7 @@
 .bk-system{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px;align-items:center}
 .bk-system>div:first-child>p{color:#a9adaf;margin-bottom:30px}
 .bk-button--light{background:transparent;color:#fff}
-.bk-system-list article{display:grid;grid-template-columns:48px 1fr 20px;gap:20px;align-items:start;border-bottom:1px solid #ffffff25;padding:23px 0}
+.bk-system-list article{display:grid;grid-template-columns:48px 1fr 20px;gap:20px;align-items:flex-start;border-bottom:1px solid #ffffff25;padding:23px 0}
 .bk-system-list article:first-child{border-top:1px solid #ffffff25}
 .bk-system-list article>span{font:700 11px Syne,sans-serif;color:var(--bk-orange);padding-top:5px}
 .bk-system-list h3{font:600 22px Syne,sans-serif;margin:0 0 5px}
@@ -62,7 +62,7 @@
 .bk-service-grid h3{margin:25px 0 11px}
 .bk-booking{background:#111314;color:#fff;padding:110px 0;position:relative;overflow:hidden}
 .bk-booking:before{content:"";position:absolute;width:550px;height:550px;border-radius:50%;background:#ff6b3512;filter:blur(100px);left:-240px;top:5%}
-.bk-booking__layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:85px;align-items:start;position:relative}
+.bk-booking__layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:85px;align-items:flex-start;position:relative}
 .bk-booking h2{max-width:470px;margin:24px 0}
 .bk-booking__intro>p{color:#b3b7b8;line-height:1.8;max-width:450px}
 .bk-booking__intro ul{list-style:none;padding:0;margin:28px 0 40px;display:grid;gap:13px;color:#e1e3e3;font-size:13px}
@@ -71,7 +71,7 @@
 .bk-contact-card span{font:700 9px Syne,sans-serif;letter-spacing:.15em;color:#929799;margin-bottom:6px}
 .bk-contact-card a{font-size:13px;color:#fff}
 .bk-form-card{background:#f8f8f5;color:#161819;padding:34px 38px;box-shadow:0 25px 80px #0005}
-.bk-form-top{display:flex;justify-content:space-between;align-items:start;gap:20px;border-bottom:1px solid #e5e5e1;padding-bottom:22px}
+.bk-form-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid #e5e5e1;padding-bottom:22px}
 .bk-form-top>div:first-child>span{font:700 9px Syne,sans-serif;letter-spacing:.15em;color:#d65a2e}
 .bk-form-top h3{font:600 25px Syne,sans-serif;letter-spacing:-.04em;margin:8px 0 0}
 .bk-step-count{font:700 12px Syne,sans-serif;color:#d65a2e}
@@ -85,7 +85,7 @@
 .bk-field-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .bk-hint{font-size:10px;color:#777;margin:-9px 0 0}
 .bk-button--full{width:100%;margin-top:5px}
-.bk-consent{display:flex!important;grid-template-columns:16px 1fr!important;align-items:start;font:400 10px/1.5 "DM Sans",sans-serif!important;color:#65696b}
+.bk-consent{display:flex!important;grid-template-columns:16px 1fr!important;align-items:flex-start;font:400 10px/1.5 "DM Sans",sans-serif!important;color:#65696b}
 .bk-consent input{margin:2px 0 0;accent-color:#e66a3e}
 .bk-form-actions{display:flex;justify-content:space-between;align-items:center;gap:15px}
 .bk-back{border:0;background:none;color:#5e6264;font:700 10px Syne,sans-serif;text-transform:uppercase}
@@ -166,7 +166,7 @@
 .rd-inline-note{font:400 10px "DM Sans",sans-serif;color:#899496;margin-left:5px}
 .rd-summary{background:#f4f7f5;border:1px solid #e4eae7;border-radius:7px;padding:15px;display:grid;gap:13px}
 .rd-summary>div{display:grid;gap:4px}.rd-summary small{font:700 8px Syne,sans-serif;letter-spacing:.14em;color:#d15e37}.rd-summary b{font-size:12px}.rd-summary span{font-size:10px;color:#748084;overflow-wrap:anywhere}
-.rd-consent{display:flex!important;grid-template-columns:16px 1fr!important;align-items:start;font:400 10px/1.5 "DM Sans",sans-serif!important;color:#687477!important}
+.rd-consent{display:flex!important;grid-template-columns:16px 1fr!important;align-items:flex-start;font:400 10px/1.5 "DM Sans",sans-serif!important;color:#687477!important}
 .rd-consent input{margin:2px 0 0;accent-color:#ff7547}
 .rd-error{color:#b42318;font-size:11px;margin:0}
 .rd-done{text-align:center;padding:60px 10px}
@@ -210,7 +210,7 @@
 .rd-system-card>span{font:700 9px Syne,sans-serif;letter-spacing:.2em;color:#ff946e}
 .rd-system-card strong{font:600 clamp(21px,2.5vw,29px)/1.6 Syne,sans-serif;letter-spacing:-.04em}
 .rd-system-card strong i{color:#ff946e;font-style:normal}
-.rd-system-lines{display:flex;gap:7px;align-items:end;height:48px}
+.rd-system-lines{display:flex;gap:7px;align-items:flex-end;height:48px}
 .rd-system-lines i{display:block;flex:1;background:linear-gradient(0deg,#ff7547,#ffb18f);height:var(--bar,45%);opacity:.9}
 .rd-system-lines i:nth-child(2){height:68%}.rd-system-lines i:nth-child(3){height:82%}.rd-system-lines i:nth-child(4){height:100%}
 .rd-system-card small{font-size:11px;color:#aab9b7}
@@ -488,7 +488,7 @@ main{padding-top:84px}
 .rd-wa-float:focus-visible{outline:3px solid #163d80;outline-offset:4px}
 .rd-fields input:focus-visible,.rd-fields select:focus-visible,.rd-fields textarea:focus-visible{outline:none}
 .rd-footer .rd-wrap{align-items:center}
-@media(max-width:680px){.rd-footer .rd-wrap{align-items:start}}
+@media(max-width:680px){.rd-footer .rd-wrap{align-items:flex-start}}
 
 /* Keep the WhatsApp pill sized to its content on every breakpoint */
 .rd-wa-float{width:auto;height:auto;min-width:156px;justify-content:center;place-items:initial}
