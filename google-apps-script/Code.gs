@@ -64,12 +64,10 @@ function doPost(e) {
     });
 
     const spreadsheet = SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
-    const sheet = spreadsheet.getSheets().filter(function (item) {
-      return item.getSheetId() === CONFIG.SHEET_GID;
-    })[0];
+    const sheet = getTargetSheet_(spreadsheet);
 
     if (!sheet) {
-      throw new Error("Spreadsheet tab with GID " + CONFIG.SHEET_GID + " not found.");
+      throw new Error("The spreadsheet has no tabs.");
     }
 
     if (sheet.getLastRow() === 0) {
@@ -128,6 +126,20 @@ function doPost(e) {
   } finally {
     if (lock.hasLock()) lock.releaseLock();
   }
+}
+
+function getTargetSheet_(spreadsheet) {
+  const sheets = spreadsheet.getSheets();
+  // Prefer an exact GID match when CONFIG.SHEET_GID is a real tab id.
+  if (typeof CONFIG.SHEET_GID === "number") {
+    const byGid = sheets.filter(function (s) {
+      return s.getSheetId() === CONFIG.SHEET_GID;
+    })[0];
+    if (byGid) return byGid;
+  }
+  // Otherwise use the first tab — fine for a single-tab bookings sheet,
+  // and avoids hard failures from a renamed tab or wrong GID.
+  return sheets[0];
 }
 
 function jsonOutput(data) {
