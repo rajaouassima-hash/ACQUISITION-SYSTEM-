@@ -3,11 +3,11 @@ import { NextResponse } from "next/server";
 const clean = (value: unknown, maxLength = 1500) =>
   typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 
-const validEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+const validEmail = (value: string) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);
 const allowedTimes = new Set(["09:00", "10:00", "11:00", "14:00", "15:00", "16:00"]);
 
 function isIsoDate(value: string) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
   const date = new Date(value + "T00:00:00.000Z");
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Le contenu envoyé est invalide." }, { status: 400 });
   }
 
-  // Quietly accept honeypot submissions without sending email.
+  // Quietly accept honeypot submissions without storing spam.
   if (clean(body.website, 200)) {
     return NextResponse.json({ success: true });
   }
@@ -58,76 +58,99 @@ export async function POST(request: Request) {
   if (!validEmail(email)) {
     return NextResponse.json({ error: "Veuillez saisir une adresse email valide." }, { status: 400 });
   }
-  if (phone.replace(/\D/g, "").length < 8 || phone.replace(/\D/g, "").length > 15) {
+  const phoneDigits = phone.replace(/\\D/g, "");
+  if (phoneDigits.length < 8 || phoneDigits.length > 15) {
     return NextResponse.json({ error: "Veuillez saisir un numéro de téléphone valide." }, { status: 400 });
   }
-  const moroccoToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Casablanca", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
+  const moroccoToday = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Casablanca",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+
   if (!isIsoDate(appointmentDate) || appointmentDate < moroccoToday || !allowedTimes.has(appointmentTime)) {
     return NextResponse.json({ error: "Veuillez choisir une date et un créneau valides." }, { status: 400 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.LEADS_EMAIL || "digilakagency@gmail.com";
-  if (!apiKey) {
+  const scriptUrl = process.env.GOOGLE_SCRIPT_URL;
+  const apiKey = process.env.GOOGLE_SCRIPT_API_KEY;
+
+  if (!scriptUrl || !scriptUrl.endsWith("/exec") || !apiKey) {
     return NextResponse.json(
-      { error: "Le formulaire n’est pas encore configuré. Contactez notre équipe sur WhatsApp au +212665939438." },
+      { error: "La connexion Google Sheets n’est pas encore configurée. Contactez-nous sur WhatsApp au +212665939438." },
       { status: 503 }
     );
   }
-  if (!validEmail(to)) {
-    return NextResponse.json({ error: "La configuration de réception des demandes est invalide." }, { status: 503 });
-  }
-
-  const emailText = [
-    "NOUVELLE DEMANDE DE DIAGNOSTIC — ACQUISITION SYSTEM",
-    "",
-    "ENTREPRISE",
-    "Société : " + company,
-    "Secteur : " + sector,
-    "Ville : " + city,
-    "Objectif : " + need,
-    "Démarrage : " + (timeline || "Non précisé"),
-    "Budget mensuel : " + (budget || "Non précisé"),
-    "",
-    "CONTACT",
-    "Nom : " + name,
-    "Email : " + email,
-    "Téléphone / WhatsApp : " + phone,
-    "",
-    "CRÉNEAU DEMANDÉ",
-    "Date : " + appointmentDate,
-    "Heure : " + appointmentTime + " (Africa/Casablanca)",
-    "À confirmer par notre équipe — aucune réservation automatique.",
-    "",
-    "CONTEXTE",
-    message || "Non précisé"
-  ].join("\n");
 
   try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: process.env.RESEND_FROM || "ACQUISITION SYSTEM <onboarding@resend.dev>",
-        to: [to],
-        reply_to: email,
-        subject: "Nouveau diagnostic B2B — " + company + " — " + name,
-        text: emailText
-      }),
-      signal: AbortSignal.timeout(12_000)
-    });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20_000);
 
-    if (!response.ok) {
+    let googleResponse: Response;
+    try {
+      googleResponse = await fetch(scriptUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          apiKey,
+          name,
+          email,
+          phone,
+          company,
+          sector,
+          city,
+          timeline,
+          appointmentDate,
+          appointmentTime,
+          timezone: clean(body.timezone, 60) || "Africa/Casablanca",
+          need,
+          budget,
+          message,
+          consent,
+          requestType: clean(body.requestType, 60) || "diagnostic",
+          source: "Acquisition System Website"
+        }),
+        cache: "no-store",
+        redirect: "follow",
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
+
+    if (!googleResponse.ok) {
+      throw new Error("Google Apps Script returned HTTP " + googleResponse.status);
+    }
+
+    const result: unknown = await googleResponse.json();
+    if (!result || typeof result !== "object" || !("success" in result) || result.success !== true) {
+      const messageFromGoogle =
+        result && typeof result === "object" && "message" in result
+          ? clean(result.message, 300)
+          : "";
+      console.error("Google Sheets rejected booking:", messageFromGoogle);
       return NextResponse.json(
-        { error: "Impossible d’envoyer votre demande pour le moment. Réessayez ou contactez-nous sur WhatsApp." },
+        { error: messageFromGoogle || "Google Sheets n’a pas confirmé l’enregistrement." },
         { status: 502 }
       );
     }
 
-    return NextResponse.json({ success: true });
-  } catch {
+    const bookingId =
+      "bookingId" in result && typeof result.bookingId === "string"
+        ? result.bookingId
+        : undefined;
+
+    return NextResponse.json({
+      success: true,
+      message: "Votre demande a bien été enregistrée.",
+      bookingId
+    });
+  } catch (error) {
+    console.error("Google Sheets booking error:", error);
     return NextResponse.json(
-      { error: "Le service d’envoi est momentanément indisponible. Réessayez ou contactez-nous sur WhatsApp." },
+      { error: "Impossible d’enregistrer votre demande pour le moment. Réessayez ou contactez-nous sur WhatsApp." },
       { status: 502 }
     );
   }
