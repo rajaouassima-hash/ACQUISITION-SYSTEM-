@@ -27,17 +27,17 @@ export async function POST(request: Request) {
     const apiKey = process.env.RESEND_API_KEY;
     const to = process.env.LEADS_EMAIL || "digilakagency@gmail.com";
     if (!apiKey) {
-      return NextResponse.json({ error: "Le formulaire n’est pas encore configuré. Contactez-nous sur WhatsApp au +212665939438." }, { status: 503 });
+      return NextResponse.json({ error: "Le formulaire n’est pas encore configuré. Contactez notre équipe sur WhatsApp au +212665939438." }, { status: 503 });
     }
 
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM || "DIGILAK <onboarding@resend.dev>",
+        from: process.env.RESEND_FROM || "ACQUISITION SYSTEM <onboarding@resend.dev>",
         to: [to],
         reply_to: email,
-        subject: "Nouvelle demande de diagnostic DIGILAK — " + name,
+        subject: "Nouvelle demande de diagnostic ACQUISITION SYSTEM — " + name,
         text: "Nom: " + name + "\nEmail: " + email + "\nTéléphone: " + phone +
           "\nObjectif: " + need + "\nBudget: " + (budget || "Non précisé") + "\n\n" + message
       })
