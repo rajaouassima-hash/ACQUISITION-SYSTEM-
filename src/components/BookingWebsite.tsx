@@ -28,7 +28,7 @@ export function BookingWebsite() {
   const update = (key: keyof FormState, value: string | boolean) => setForm(current => ({ ...current, [key]: value }));
   const next = () => { setStep(current => Math.min(4, current + 1)); setError(""); };
   const back = () => { setStep(current => Math.max(1, current - 1)); setError(""); };
-  const whatsappUrl = "https://wa.me/212665939438?text=Bonjour%2C%20je%20souhaite%20parler%20de%20mon%20projet%20avec%20DIGILAK";
+  const whatsappUrl = "https://wa.me/212665939438?text=Bonjour%2C%20je%20souhaite%20parler%20de%20mon%20projet%20avec%20ACQUISITION SYSTEM";
   const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -37,7 +37,7 @@ export function BookingWebsite() {
     setStatus("loading");
     setError("");
     const message = [
-      "DEMANDE DE DIAGNOSTIC DIGILAK — 30 MIN",
+      "DEMANDE DE DIAGNOSTIC ACQUISITION SYSTEM — 30 MIN",
       "Entreprise : " + form.company,
       "Secteur : " + form.sector,
       "Objectif : " + form.goal,
@@ -46,7 +46,7 @@ export function BookingWebsite() {
       "Budget mensuel : " + form.budget,
       "Créneau souhaité : " + form.date + " à " + form.time + " (heure du Maroc)",
       "Contexte : " + (form.message || "Non précisé"),
-      "Le créneau est une préférence et doit être confirmé par Digilak."
+      "Le créneau est une préférence et doit être confirmé par Acquisition System."
     ].join("\n");
     try {
       const response = await fetch("/api/contact", {
@@ -67,7 +67,7 @@ export function BookingWebsite() {
     <section className="rd-booking" id="booking">
       <div className="rd-wrap">
         <div className="rd-heading">
-          <span className="rd-eyebrow"><i /> DIGILAK · CONSEIL & ACQUISITION</span>
+          <span className="rd-eyebrow"><i /> ACQUISITION SYSTEM · STRATÉGIE & CROISSANCE B2B</span>
           <h1>Faites comprendre votre valeur. <span>Construisons votre croissance.</span></h1>
           <p className="rd-subtitle">Réservez un diagnostic stratégique gratuit pour identifier vos prochains leviers d’acquisition.</p>
           <div className="rd-meta"><span>◷ 30 minutes</span><span>✳ Google Meet</span><span>✓ Gratuit, sans engagement</span></div>
@@ -75,8 +75,8 @@ export function BookingWebsite() {
 
         <div className="rd-card">
           <aside className="rd-aside">
-            <div className="rd-brand-mark">DIGILAK<span>.</span></div>
-            <div className="rd-founder"><span className="rd-avatar">D</span><div><b>Équipe DIGILAK</b><small>Stratégie & acquisition B2B</small></div></div>
+            <div className="rd-brand-mark">ACQUISITION SYSTEM<span>.</span></div>
+            <div className="rd-founder"><span className="rd-avatar">D</span><div><b>Équipe Acquisition System</b><small>Stratégie & acquisition B2B</small></div></div>
             <h2>Appel de<br/><em>découverte</em></h2>
             <ul className="rd-details">
               <li><span>◷</span><div><b>30 minutes</b><small>Un échange ciblé et concret</small></div></li>
@@ -115,7 +115,7 @@ export function BookingWebsite() {
               {step === 4 && <fieldset className="rd-fields"><legend>Vérifiez les informations avant l’envoi</legend>
                 <div className="rd-summary"><div><small>ENTREPRISE</small><b>{form.company}</b><span>{form.sector} · {form.city}</span></div><div><small>OBJECTIF</small><b>{form.goal}</b><span>Départ : {form.timeline} · Budget : {form.budget}</span></div><div><small>CONTACT</small><b>{form.name}</b><span>{form.email} · {form.phone}</span></div><div><small>CRÉNEAU SOUHAITÉ</small><b>{form.date} · {form.time}</b><span>Heure du Maroc · à confirmer</span></div></div>
                 <label>Informations complémentaires (facultatif)<textarea rows={3} maxLength={1200} placeholder="Votre offre, votre cible, votre principal défi..." value={form.message} onChange={e => update("message", e.target.value)}/></label>
-                <label className="rd-consent"><input type="checkbox" checked={form.consent} onChange={e => update("consent", e.target.checked)}/><span>J’accepte que DIGILAK me recontacte au sujet de cette demande.</span></label>
+                <label className="rd-consent"><input type="checkbox" checked={form.consent} onChange={e => update("consent", e.target.checked)}/><span>J’accepte que ACQUISITION SYSTEM me recontacte au sujet de cette demande.</span></label>
                 {status === "error" && <p className="rd-error" role="alert">{error}</p>}
                 <div className="rd-nav"><button type="button" className="rd-back" onClick={back}>← Modifier</button><button type="submit" className="rd-primary" disabled={!form.consent || status === "loading"}>{status === "loading" ? "Envoi..." : "Envoyer ma demande ↗"}</button></div>
               </fieldset>}
@@ -128,10 +128,10 @@ export function BookingWebsite() {
 
     <section className="rd-trust" id="diagnostic"><div className="rd-wrap"><span className="rd-eyebrow">L’OBJECTIF DE L’ÉCHANGE</span><h2>En 30 minutes, faisons le point sur votre <em>acquisition.</em></h2><div className="rd-benefits"><article><b>01</b><h3>Comprendre votre situation</h3><p>Votre offre, votre marché, vos clients et vos objectifs de croissance.</p></article><article><b>02</b><h3>Identifier les blocages</h3><p>Les points qui freinent aujourd’hui votre visibilité, vos prospects ou vos ventes.</p></article><article><b>03</b><h3>Définir les priorités</h3><p>Les leviers à activer pour construire un système d’acquisition cohérent.</p></article></div><a className="rd-secondary" href="#booking">Réserver mon diagnostic <span>↑</span></a></div></section>
 
-    <section className="rd-explain"><div className="rd-wrap rd-explain__grid"><div><span className="rd-eyebrow">DE LA STRATÉGIE AUX RÉSULTATS</span><h2>Un système d’acquisition pensé pour votre <em>croissance.</em></h2><p>La publicité seule ne suffit pas. Nous travaillons sur les éléments qui transforment l’attention en opportunités commerciales.</p><ul><li>Clarifier votre positionnement et votre offre.</li><li>Créer des contenus qui expliquent votre valeur.</li><li>Attirer des prospects qualifiés avec la publicité.</li><li>Convertir les demandes grâce à un parcours structuré.</li></ul><a className="rd-primary" href="#booking">Parler de mon projet ↗</a></div><div className="rd-system-card"><span>ACQUISITION SYSTEM BY DIGILAK</span><strong>Offre <i>→</i> Contenu <i>→</i> Acquisition <i>→</i> Conversion</strong><div className="rd-system-lines"><i/><i/><i/><i/></div><small>Une méthode cohérente. Des actions mesurables.</small></div></div></section>
+    <section className="rd-explain"><div className="rd-wrap rd-explain__grid"><div><span className="rd-eyebrow">DE LA STRATÉGIE AUX RÉSULTATS</span><h2>Un système d’acquisition pensé pour votre <em>croissance.</em></h2><p>La publicité seule ne suffit pas. Nous travaillons sur les éléments qui transforment l’attention en opportunités commerciales.</p><ul><li>Clarifier votre positionnement et votre offre.</li><li>Créer des contenus qui expliquent votre valeur.</li><li>Attirer des prospects qualifiés avec la publicité.</li><li>Convertir les demandes grâce à un parcours structuré.</li></ul><a className="rd-primary" href="#booking">Parler de mon projet ↗</a></div><div className="rd-system-card"><span>ACQUISITION SYSTEM BY ACQUISITION SYSTEM</span><strong>Offre <i>→</i> Contenu <i>→</i> Acquisition <i>→</i> Conversion</strong><div className="rd-system-lines"><i/><i/><i/><i/></div><small>Une méthode cohérente. Des actions mesurables.</small></div></div></section>
 
     <section className="rd-direct" id="contact"><div className="rd-wrap"><div><span className="rd-eyebrow">VOUS PRÉFÉREZ ÉCHANGER DIRECTEMENT ?</span><h2>Parlons de votre projet.</h2></div><div><a className="rd-primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp ↗</a><a className="rd-phone" href="mailto:digilakagency@gmail.com">digilakagency@gmail.com</a></div></div></section>
-    <footer className="rd-footer"><div className="rd-wrap"><b>DIGILAK<span>.</span></b><p>Construisons votre croissance.</p><small>© {new Date().getFullYear()} DIGILAK · Mohammedia, Maroc</small><a href="mailto:digilakagency@gmail.com">Contact & confidentialité</a></div></footer>
-    <a className="rd-wa-float" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Contacter DIGILAK sur WhatsApp">↗</a>
+    <footer className="rd-footer"><div className="rd-wrap"><b>ACQUISITION SYSTEM<span>.</span></b><p>Construisons votre croissance.</p><small>© {new Date().getFullYear()} ACQUISITION SYSTEM · Maroc</small><a href="mailto:digilakagency@gmail.com">Contact & confidentialité</a></div></footer>
+    <a className="rd-wa-float" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Contacter ACQUISITION SYSTEM sur WhatsApp">↗</a>
   </main>;
 }
