@@ -36,18 +36,7 @@ export function BookingWebsite() {
     if (!form.consent) return;
     setStatus("loading");
     setError("");
-    const message = [
-      "DEMANDE DE DIAGNOSTIC ACQUISITION SYSTEM — 30 MIN",
-      "Entreprise : " + form.company,
-      "Secteur : " + form.sector,
-      "Objectif : " + form.goal,
-      "Délai : " + form.timeline,
-      "Ville : " + form.city,
-      "Budget mensuel : " + form.budget,
-      "Créneau souhaité : " + form.date + " à " + form.time + " (heure du Maroc)",
-      "Contexte : " + (form.message || "Non précisé"),
-      "Le créneau est une préférence et doit être confirmé par Acquisition System."
-    ].join("\n");
+    const message = form.message.trim() || "Aucun contexte complémentaire fourni.";
     try {
       const response = await fetch("/api/contact", {
         method: "POST", headers: { "Content-Type": "application/json" },
