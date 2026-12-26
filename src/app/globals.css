@@ -432,6 +432,13 @@ main{padding-top:84px}
  .bk-header__cta{font-size:8px;padding:12px 11px;gap:8px;white-space:nowrap}
  main{padding-top:72px}
  .rd-booking{padding:60px 0 35px}
+ /* The desktop-sized decorative circle (width:610px, right:-250px) makes
+    .rd-booking's content wider than the viewport even though overflow is
+    hidden; Chromium still auto-scrolls hidden overflow horizontally when a
+    field later in the form (e.g. the step-3 date input) receives focus,
+    which visibly shifts/clips the whole card. Shrink and reposition it so
+    it never extends past the mobile card's bounds. */
+ .rd-booking:after{width:200px;height:200px;right:14px;top:-40px}
  .rd-wrap{width:calc(100% - 28px)}
  .rd-heading{margin-bottom:29px}
  .rd-heading h1{font-size:clamp(37px,10vw,48px);line-height:1.07}
@@ -493,3 +500,16 @@ main{padding-top:84px}
 /* Keep the WhatsApp pill sized to its content on every breakpoint */
 .rd-wa-float{width:auto;height:auto;min-width:156px;justify-content:center;place-items:initial}
 @media(max-width:680px){.rd-wa-float{width:auto;height:auto;min-width:0}}
+
+/* On the narrowest phones (e.g. 320px), the header logo and CTA button no
+   longer both fit on one line and the CTA gets clipped off the right edge.
+   Shrink both slightly so the whole header still fits. */
+@media(max-width:360px){
+ .bk-header__inner{gap:6px}
+ .as-wordmark{gap:6px}
+ .as-brand{width:27px;height:27px}
+ .as-brand svg{width:20px;height:20px}
+ .as-wordmark b{font-size:9px}
+ .as-wordmark small{font-size:7px;letter-spacing:.3em}
+ .bk-header__cta{padding:11px 6px;gap:3px}
+}
