@@ -79,7 +79,7 @@ export async function POST(request: Request) {
 
   if (!scriptUrl || !scriptUrl.endsWith("/exec") || !apiKey) {
     return NextResponse.json(
-      { error: "La connexion Google Sheets n’est pas encore configurée. Contactez-nous sur WhatsApp au +212665939438." },
+      { error: "La connexion Google Sheets n’est pas encore configurée. Contactez-nous sur WhatsApp au +212703638662." },
       { status: 503 }
     );
   }
