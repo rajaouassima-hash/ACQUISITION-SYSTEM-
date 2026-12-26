@@ -405,18 +405,20 @@ main{padding-top:84px}
 .rd-founder-card b{color:#142849;font-size:18px}
 .rd-founder-card>div>small{display:block;color:#3970d5;font-size:10px;letter-spacing:.14em;margin:3px 0 12px}
 .rd-founder-card p{color:#56698a;line-height:1.85;margin:0}
-.rd-founder-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 2px}
+.rd-founder-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0 2px}
 .rd-founder-stats div{padding:13px 15px;background:#f6f9ff;border:1px solid #e5ebf4;border-radius:11px}
 .rd-founder-stats b{display:block;color:#1b2f4d;font:600 19px Syne,sans-serif;letter-spacing:-.02em}
 .rd-founder-stats small{color:#6e7e95;font-size:9.5px;line-height:1.4}
 .rd-founder-tags{justify-content:flex-start;margin-top:16px;gap:10px}
+.rd-founder-extra{color:#7e8da3;font-size:10.5px;line-height:1.7;margin:10px 0 0}
+.rd-founder-extra b{color:#4a5a73;font-weight:600;font-size:inherit}
 .rd-reviews-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .rd-reviews-head h3{color:#1b2f4d;font:600 19px Syne,sans-serif;margin:0}
 .rd-reviews-status{color:#7e8da3;font-size:10px;letter-spacing:.08em;border:1px solid #dce5f1;border-radius:99px;padding:7px 14px;white-space:nowrap}
 .rd-review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.rd-review-card{padding:26px;background:linear-gradient(145deg,#fbfcfe,#f3f7ff);border:1px dashed #c7d6ee;border-radius:13px}
+.rd-review-card{padding:26px;background:linear-gradient(145deg,#fbfcfe,#f3f7ff);border:1px solid #e5ebf4;border-radius:13px;box-shadow:0 9px 24px rgba(28,57,103,.045)}
 .rd-review-card>small{display:block;color:#3970d5;font-size:9px;letter-spacing:.1em;margin-bottom:12px}
-.rd-review-card p{color:#6e7e95;line-height:1.8;font-style:italic;margin:0}
+.rd-review-card p{color:#4a5a73;line-height:1.8;margin:0}
 .rd-proof .rd-footnote{margin:20px 0 32px;max-width:640px}
 .rd-direct{padding:40px 0;background:linear-gradient(105deg,#eaf2ff,#f7faff);border-top:1px solid #e0eaf8;border-bottom:1px solid #e0eaf8;color:#183253}
 .rd-direct .rd-eyebrow{color:#3970d5}
